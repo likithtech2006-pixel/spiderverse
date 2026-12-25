@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sunset City</title>
+<link rel="stylesheet" href="./play.css">
+<link rel="stylesheet" href="./game/input/controls.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+<body>
+<canvas id="view" aria-label="Sunset City 3D city"></canvas>
+<div id="hud" hidden>
+ <div class="status"><small id="mission"></small><strong id="objective"></strong><span id="timer"></span></div>
+ <div id="aim">＋</div><div id="distance"></div>
+ <div id="skill"></div>
+ <div id="alert" role="status"></div>
+ <div class="meters"><strong id="speed"></strong><small>Health</small><progress id="health" max="100" value="100"></progress><small>Energy</small><progress id="energy" max="100" value="100"></progress></div>
+ <span id="fps"></span><div id="radar"></div>
+</div>
+<div id="ink" class="ink-controls" hidden>
+ <div class="play"><div class="cue"><div class="keys" id="tips"></div></div>
+  <div class="pad"><div class="stick" id="joystick"><i></i></div><div id="holds"></div></div>
+ </div>
+ <div class="corner" role="group" aria-label="Game">
+  <button class="pause" id="atlas" aria-label="Map" title="Map (N)"></button>
+  <button class="pause" id="pause" aria-label="Pause" title="Pause (Esc)" aria-haspopup="dialog"></button>
+ </div>
+ <dialog class="card" id="pauseCard" aria-labelledby="pause-title"><article id="page"></article></dialog>
+</div>
+<section id="panel">
+ <div id="studio" hidden>
+   <div class="bar"><button id="backToMission">← Back</button><button id="spin" aria-pressed="true">Auto rotate</button></div>
+   <div class="studio-bottom">
+    <span>Drag to rotate</span>
+    <label for="zoom">Zoom</label><input id="zoom" type="range" min="0" max="1" step=".01" value="0">
+    <select id="studioPose" aria-label="Preview animation"><option value="">Standing</option></select>
+   </div>
+  </div>
+ <div id="sheet">
+  <div class="bar"><button id="exit">← Games</button><button id="openStudio" hidden>Suit view</button><button id="sound">Sound on</button></div>
+  <div class="pilot"><small>Sunset City &nbsp; / &nbsp; Swingverse</small></div>
+  <h1 id="title">Loading…</h1>
+  <div id="loading"><progress max="100" value="1" id="loadbar"></progress><p id="loadtext">Preparing the skyline…</p></div><div id="brief" hidden><small id="chapter" hidden></small><p id="story" hidden></p>
+  <div id="row"><button id="launch" disabled>Loading city…</button><button id="retry" hidden>Retry</button></div>
+  <button id="checkpoint" hidden>Restart from checkpoint</button>
+  <details id="reel" hidden><summary>Preview moves</summary><div id="moves"></div></details>
+  <details><summary>Controls</summary><div id="controls"></div></details></div>
+  <div class="byline"><button type="button" id="meet">Meet me</button>
+  <a class="credits" href="./credits.html" target="_blank" rel="noopener">Game credits</a></div>
+  <p id="error" hidden>Couldn’t start the 3D view. Enable hardware acceleration and <a href="">reload the game</a> or <a id="lite" href="#">use the lightweight city</a>.</p>
+ </div>
+</section>
+<script src="../meet.js"></script>
+<script>
+mountMeet(document.getElementById("meet"),"#65fff7");
+document.getElementById('exit').onclick=()=>parent===window?location.assign('https://pvsl-3d-portfolio.vercel.app/#game'):parent.postMessage('exit-meridian',location.origin);
+document.getElementById('lite').href=location.pathname+location.search+(location.search?'&':'?')+'lite=1';
+function fault(){document.getElementById('error').hidden=false;document.getElementById('panel').hidden=false}
+window.addEventListener('error',fault);window.addEventListener('unhandledrejection',fault);
+</script>
+<script type="module">
+if(new URLSearchParams(location.search).get('hero')==='skyforge')location.replace('https://ironman-play.vercel.app/');
+else import('./play.js');
+</script>
+</body></html>
